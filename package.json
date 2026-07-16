@@ -7,6 +7,7 @@
     "ui:check:i18n": "npm --prefix ui-prototype run check:i18n",
     "ui:build": "npm --prefix ui-prototype run build",
     "ui:capture": "node scripts/capture-ui.mjs",
+    "uxp:icons": "npm --prefix uxp-plugin run icons",
     "uxp:build": "npm --prefix uxp-plugin run build",
     "uxp:watch": "npm --prefix uxp-plugin run watch",
     "uxp:validate": "npm --prefix uxp-plugin run validate",

@@ -4,6 +4,16 @@
   "name": "Overlayer",
   "version": "0.6.0",
   "main": "host/index.html",
+  "icons": [
+    {
+      "width": 24,
+      "height": 24,
+      "path": "assets/plugin-icon.png",
+      "scale": [1, 2],
+      "theme": ["all"],
+      "species": ["generic"]
+    }
+  ],
   "host": {
     "app": "PS",
     "minVersion": "26.0.0",
@@ -19,6 +29,22 @@
       "label": {
         "default": "Overlayer"
       },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "assets/panel-icon-dark.png",
+          "scale": [1, 2],
+          "theme": ["darkest", "dark", "medium"]
+        },
+        {
+          "width": 23,
+          "height": 23,
+          "path": "assets/panel-icon-light.png",
+          "scale": [1, 2],
+          "theme": ["lightest", "light"]
+        }
+      ],
       "minimumSize": {
         "width": 280,
         "height": 420

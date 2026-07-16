@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
     "validate": "node scripts/validate.mjs",
     "smoke": "node scripts/smoke-test.mjs",
-    "package": "node scripts/package.mjs"
+    "package": "node scripts/generate-icons.mjs && node scripts/package.mjs"
   },
   "dependencies": {
     "buffer": "^6.0.3",
