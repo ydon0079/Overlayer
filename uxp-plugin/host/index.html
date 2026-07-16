@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="host/styles.css" />
+  </head>
+  <body>
+    <webview
+      id="overlayer-webview"
+      src="plugin:/webview/index.html"
+      width="340px"
+      height="720px"
+    ></webview>
+    <script src="host/core.js"></script>
+    <script src="host/provider-registry.js"></script>
+    <script src="host/resource-store.js"></script>
+    <script src="host/task-store.js"></script>
+    <script src="host/settings-store.js"></script>
+    <script src="host/prompt-store.js"></script>
+    <script src="host/photoshop-adapter.js"></script>
+    <script src="host/image-codec.js"></script>
+    <script src="host/api-client.js"></script>
+    <script src="host/openai-adapter.js"></script>
+    <script src="host/google-adapter.js"></script>
+    <script src="host/kie-adapter.js"></script>
+    <script src="host/task-manager.js"></script>
+    <script src="host/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "manifestVersion": 5,
+  "id": "com.overlayer.generative-edit",
+  "name": "Overlayer",
+  "version": "0.6.0",
+  "main": "host/index.html",
+  "host": {
+    "app": "PS",
+    "minVersion": "26.0.0",
+    "data": {
+      "apiVersion": 2,
+      "loadEvent": "use"
+    }
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "overlayer.panel",
+      "label": {
+        "default": "Overlayer"
+      },
+      "minimumSize": {
+        "width": 280,
+        "height": 420
+      },
+      "maximumSize": {
+        "width": 1200,
+        "height": 1600
+      },
+      "preferredDockedSize": {
+        "width": 340,
+        "height": 720
+      },
+      "preferredFloatingSize": {
+        "width": 380,
+        "height": 760
+      }
+    }
+  ],
+  "requiredPermissions": {
+    "webview": {
+      "allow": "yes",
+      "domains": [],
+      "allowLocalRendering": "yes",
+      "enableMessageBridge": "localOnly"
+    },
+    "network": {
+      "domains": "all"
+    }
+  }
+}

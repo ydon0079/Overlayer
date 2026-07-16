@@ -1,0 +1,13 @@
+**/node_modules/
+**/dist/
+artifacts/
+research/
+backups/
+*.log
+.DS_Store
+Thumbs.db
+*.ccx
+*.zip
+.env
+.env.*
+!.env.example

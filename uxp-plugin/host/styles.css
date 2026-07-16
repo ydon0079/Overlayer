@@ -1,0 +1,32 @@
+html,
+body {
+  --overlayer-host-theme: dark;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--uxp-host-background-color, #191b20);
+}
+
+@media (prefers-color-scheme: light), (prefers-color-scheme: lightest) {
+  html,
+  body {
+    --overlayer-host-theme: light;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#overlayer-webview {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

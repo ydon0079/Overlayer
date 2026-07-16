@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+uxp-plugin/host/image-codec.js linguist-generated=true
+uxp-plugin/webview/assets/* linguist-generated=true
