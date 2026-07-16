@@ -1,0 +1,24 @@
+{
+  "name": "overlayer-ui-prototype",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "build": "vite build",
+    "build:uxp": "vite build --mode uxp",
+    "watch:uxp": "vite build --mode uxp --watch",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@picocss/pico": "2.1.1",
+    "lucide-react": "1.24.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.2",
+    "vite": "8.1.4"
+  }
+}
