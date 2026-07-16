@@ -4,6 +4,12 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const requiredFiles = [
   "manifest.json",
+  "assets/plugin-icon.png",
+  "assets/plugin-icon@2x.png",
+  "assets/panel-icon-dark.png",
+  "assets/panel-icon-dark@2x.png",
+  "assets/panel-icon-light.png",
+  "assets/panel-icon-light@2x.png",
   "host/index.html",
   "host/core.js",
   "host/provider-registry.js",
@@ -36,6 +42,40 @@ if (manifest.requiredPermissions?.webview?.enableMessageBridge !== "localOnly") 
 if (Number.parseFloat(manifest.host?.minVersion || "0") < 26) {
   throw new Error("本地 WebView 要求 Photoshop 26.0 / UXP 8.0 或更高版本");
 }
+
+const panelEntrypoint = manifest.entrypoints?.find((entrypoint) => entrypoint.type === "panel");
+if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
+  throw new Error("正式插件必须声明顶层插件图标");
+}
+if (!Array.isArray(panelEntrypoint?.icons) || panelEntrypoint.icons.length < 2) {
+  throw new Error("正式面板必须声明深色与浅色 Photoshop 主题图标");
+}
+
+async function assertPngIcon(definition, expectedWidth, expectedHeight) {
+  if (definition.width !== expectedWidth || definition.height !== expectedHeight) {
+    throw new Error(`图标逻辑尺寸必须为 ${expectedWidth} × ${expectedHeight}：${definition.path}`);
+  }
+  if (!Array.isArray(definition.scale) || !definition.scale.includes(1) || !definition.scale.includes(2)) {
+    throw new Error(`图标必须同时声明 1× 与 2×：${definition.path}`);
+  }
+  const extension = path.extname(definition.path);
+  const retinaPath = `${definition.path.slice(0, -extension.length)}@2x${extension}`;
+  for (const [relative, width, height] of [
+    [definition.path, expectedWidth, expectedHeight],
+    [retinaPath, expectedWidth * 2, expectedHeight * 2],
+  ]) {
+    const bytes = await readFile(path.join(root, relative));
+    const isPng = bytes.length >= 24 && bytes.subarray(1, 4).toString("ascii") === "PNG";
+    if (!isPng || bytes.readUInt32BE(16) !== width || bytes.readUInt32BE(20) !== height) {
+      throw new Error(`PNG 图标尺寸无效，应为 ${width} × ${height}：${relative}`);
+    }
+  }
+}
+
+await Promise.all([
+  ...manifest.icons.map((icon) => assertPngIcon(icon, 24, 24)),
+  ...panelEntrypoint.icons.map((icon) => assertPngIcon(icon, 23, 23)),
+]);
 
 const webviewHtml = await readFile(path.join(root, "webview/index.html"), "utf8");
 const assetMatches = [...webviewHtml.matchAll(/(?:src|href)="([^"]+)"/g)].map((match) => match[1]);

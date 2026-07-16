@@ -13,6 +13,8 @@ const args = isWindows
   ? ["/d", "/s", "/c", `npm.cmd run ${script}`]
   : ["run", script];
 
+await import("./generate-icons.mjs");
+
 const codecOptions = {
   entryPoints: [path.join(pluginRoot, "codec", "image-codec-entry.mjs")],
   outfile: path.join(pluginRoot, "host", "image-codec.js"),
