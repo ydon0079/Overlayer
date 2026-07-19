@@ -339,7 +339,6 @@ input:focus, textarea:focus, .ol-select-control select:focus { border-color: var
 :root[data-theme="light"] .ol-tabs { background: #eceef2; }
 :root[data-theme="light"] .ol-selection.is-no-document,
 :root[data-theme="light"] .ol-selection.is-no-selection,
-:root[data-theme="light"] .ol-selection.is-selection-too-large,
 :root[data-theme="light"] .ol-selection.is-error,
 :root[data-theme="light"] .ol-selection.is-loading { background: rgba(24,28,38,.025); }
 :root[data-theme="light"] .ol-label-row small,

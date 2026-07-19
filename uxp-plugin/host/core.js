@@ -5,8 +5,6 @@
   const CHANNEL = "overlayer.bridge.v2";
   const PROTOCOL_VERSION = 2;
   const LIMITS = Object.freeze({
-    maxSelectionPixels: 4096 * 4096,
-    maxImageEdge: 8192,
     maxResultBytes: 64 * 1024 * 1024,
     maxPromptLength: 4000,
   });

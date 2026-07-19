@@ -2,7 +2,7 @@
   "manifestVersion": 5,
   "id": "com.overlayer.generative-edit",
   "name": "Overlayer",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "main": "host/index.html",
   "icons": [
     {

@@ -88,22 +88,6 @@
           documentId: document.id,
         };
       }
-      const pixelCount = bounds.width * bounds.height;
-      if (
-        bounds.width > host.limits.maxImageEdge
-        || bounds.height > host.limits.maxImageEdge
-        || pixelCount > host.limits.maxSelectionPixels
-      ) {
-        return {
-          state: "selection-too-large",
-          label: "选区过大",
-          detail: `当前 ${bounds.width} × ${bounds.height} px；请选择不超过 1678 万像素、单边不超过 ${host.limits.maxImageEdge} px 的区域`,
-          width: bounds.width,
-          height: bounds.height,
-          bounds,
-          documentId: document.id,
-        };
-      }
       return {
         state: "ready",
         label: "当前选区",

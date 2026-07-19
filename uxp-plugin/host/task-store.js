@@ -22,9 +22,7 @@
       || !Number.isInteger(height)
       || width <= 0
       || height <= 0
-      || width > host.limits.maxImageEdge
-      || height > host.limits.maxImageEdge
-      || width * height > host.limits.maxSelectionPixels
+      || !Number.isSafeInteger(width * height)
     ) {
       throw new host.HostError("INVALID_IMAGE_DIMENSIONS", `${label || "任务图片"}尺寸无效`);
     }
@@ -152,7 +150,6 @@
       ![3, 4].includes(components)
       || !(result.pixels instanceof Uint8Array)
       || result.pixels.byteLength !== resultSize.width * resultSize.height * components
-      || result.pixels.byteLength > host.limits.maxResultBytes
     ) {
       throw new host.HostError("INVALID_RESULT_PIXELS", "无法保存生成结果：像素数据无效");
     }
@@ -208,7 +205,7 @@
       }
       const pixels = bytes(await read(record.files.result, formats.binary));
       const expected = resultSize.width * resultSize.height * Number(record.result.components);
-      if (!pixels || pixels.byteLength !== expected || pixels.byteLength > host.limits.maxResultBytes) {
+      if (!pixels || pixels.byteLength !== expected) {
         throw new host.HostError("INVALID_RESULT_PIXELS", `任务 ${id} 的生成结果已损坏`);
       }
       result = { ...record.result, pixels };
