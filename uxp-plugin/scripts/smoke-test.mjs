@@ -32,8 +32,6 @@ async function verifyImageCodecBundle() {
       }
     },
     limits: {
-      maxSelectionPixels: 4096 * 4096,
-      maxImageEdge: 8192,
       maxResultBytes: 64 * 1024 * 1024,
       maxPromptLength: 4000,
     },
@@ -82,14 +80,6 @@ async function verifyImageCodecBundle() {
     Array.from(decodedSelectionMask.pixels.slice(4, 8)),
     [255, 255, 255, 255],
     "selected pixels must be opaque white in Kie selection masks",
-  );
-  const oversizedPngHeader = new Uint8Array(24);
-  oversizedPngHeader.set([137, 80, 78, 71, 13, 10, 26, 10], 0);
-  oversizedPngHeader.set([73, 72, 68, 82], 12);
-  oversizedPngHeader.set([0, 0, 39, 16, 0, 0, 39, 16], 16);
-  await assert.rejects(
-    codecContext.OverlayerHost.imageCodec.decodeAndFit(oversizedPngHeader, 2, 2),
-    (error) => error && error.code === "IMAGE_DIMENSIONS_TOO_LARGE",
   );
 }
 
@@ -626,7 +616,10 @@ const originalSelectionBounds = document.selection.bounds;
 document.selection.bounds = { left: 0, top: 0, right: 10000, bottom: 10000 };
 document.width = 10000;
 document.height = 10000;
-assert.equal(host.photoshop.getSelectionSummary().state, "selection-too-large");
+const largeSelection = host.photoshop.getSelectionSummary();
+assert.equal(largeSelection.state, "ready", "large selections must be passed to the provider without a plugin pixel cap");
+assert.equal(largeSelection.width, 10000);
+assert.equal(largeSelection.height, 10000);
 document.selection.bounds = originalSelectionBounds;
 document.width = 64;
 document.height = 48;
@@ -896,4 +889,4 @@ await host.settings.deleteCredential("google");
 await host.settings.deleteCredential("kie");
 assert.equal((await host.settings.read({ providerId: "grsai" })).hasToken, false);
 
-console.log("Overlayer smoke test passed: ordered providers + persisted locale -> secure image limits -> pause/resume -> anchored Photoshop layer/mask -> history + prompt library.");
+console.log("Overlayer smoke test passed: ordered providers + persisted locale -> provider-controlled image sizes -> pause/resume -> anchored Photoshop layer/mask -> history + prompt library.");

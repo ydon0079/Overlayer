@@ -9,18 +9,14 @@ import { Jimp } from "jimp";
   function assertDimensions(widthValue, heightValue, label) {
     const width = Number(widthValue);
     const height = Number(heightValue);
-    if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
-      throw new host.HostError("INVALID_IMAGE_DIMENSIONS", `${label || "图片"}尺寸无效`);
-    }
     if (
-      width > host.limits.maxImageEdge
-      || height > host.limits.maxImageEdge
-      || width * height > host.limits.maxSelectionPixels
+      !Number.isInteger(width)
+      || !Number.isInteger(height)
+      || width <= 0
+      || height <= 0
+      || !Number.isSafeInteger(width * height)
     ) {
-      throw new host.HostError(
-        "IMAGE_DIMENSIONS_TOO_LARGE",
-        `${label || "图片"}不能超过 1678 万像素，且单边不能超过 ${host.limits.maxImageEdge} px`,
-      );
+      throw new host.HostError("INVALID_IMAGE_DIMENSIONS", `${label || "图片"}尺寸无效`);
     }
     return { width, height };
   }
@@ -100,6 +96,12 @@ import { Jimp } from "jimp";
     return dimensions;
   }
 
+  function assertEncodedInput(bytes, label) {
+    const dimensions = encodedImageDimensions(bytes);
+    assertDimensions(dimensions.width, dimensions.height, label);
+    return dimensions;
+  }
+
   function rgbaPixels(pixels, width, height, components) {
     assertDimensions(width, height, "选区参考图");
     const expected = width * height * components;
@@ -145,7 +147,7 @@ import { Jimp } from "jimp";
       });
       const encoded = await image.getBuffer("image/png");
       const bytes = new Uint8Array(encoded);
-      assertEncodedImage(bytes);
+      assertEncodedInput(bytes, "选区参考图");
       return bytes;
     } catch (error) {
       if (error && error.code) throw error;
@@ -178,7 +180,7 @@ import { Jimp } from "jimp";
       }
       const image = new Jimp({ width, height, data: Buffer.from(rgba) });
       const bytes = new Uint8Array(await image.getBuffer("image/png"));
-      assertEncodedImage(bytes);
+      assertEncodedInput(bytes, "选区蒙版");
       return bytes;
     } catch (error) {
       if (error && error.code) throw error;
@@ -202,7 +204,7 @@ import { Jimp } from "jimp";
       }
       const image = new Jimp({ width, height, data: Buffer.from(rgba) });
       const bytes = new Uint8Array(await image.getBuffer("image/png"));
-      assertEncodedImage(bytes);
+      assertEncodedInput(bytes, "选区蒙版");
       return bytes;
     } catch (error) {
       if (error && error.code) throw error;

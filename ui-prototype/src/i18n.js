@@ -239,7 +239,6 @@ const RUNTIME_EXACT = {
   "尚未创建选区": "No selection yet",
   "当前文档": "Current document",
   "选区不在画布内": "The selection is outside the canvas",
-  "选区过大": "Selection too large",
   "当前选区": "Current selection",
   "无法读取选区": "Unable to read selection",
   "全球节点": "Global endpoint",
@@ -301,7 +300,6 @@ export function localizeRuntimeText(value, locale) {
   if (RUNTIME_EXACT[text]) return RUNTIME_EXACT[text];
   return text
     .replace(/^编码并提交\s+(.+)$/, "Encoding and submitting to $1")
-    .replace(/^当前\s+(\d+)\s+×\s+(\d+)\s+px；请选择不超过\s+1678\s+万像素、单边不超过\s+(\d+)\s+px\s+的区域$/, "Current selection: $1 × $2 px. Select no more than 16.78 million pixels and no more than $3 px per edge.")
     .replace(/；远程任务信息已保留，可继续查询$/, "; remote task information was preserved and the query can be resumed")
     .replace(/^原等待时间已到；远程任务信息仍保留，可继续查询$/, "The original timeout expired; remote task information was preserved and the query can be resumed")
     .replace(/^请切回生成任务对应的原文档后回传$/, "Switch back to the original task document before inserting the result")
