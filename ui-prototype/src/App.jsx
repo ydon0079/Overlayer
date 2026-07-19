@@ -41,7 +41,7 @@ import { createTranslator, localizeRuntimeText, normalizeLocale } from "./i18n.j
 const GPT_ASPECT_RATIOS = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "21:9", "9:21", "2:1", "1:2"];
 const BANANA_ASPECT_RATIOS = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "21:9"];
 const BANANA_2_EXTRA_ASPECT_RATIOS = ["1:4", "4:1", "1:8", "8:1"];
-const APP_VERSION = "0.6.0";
+const APP_VERSION = "0.6.1";
 const MODEL_GROUPS = [
   { key: "gpt", label: "GPT Image" },
   { key: "banana", label: "Gemini / Nano Banana" },
